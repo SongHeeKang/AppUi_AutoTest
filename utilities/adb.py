@@ -28,10 +28,49 @@ def force_stop(package=config.APP_PACKAGE):
     shell("am", "force-stop", package)
 
 
+# 앱 데이터 중 지우지 않고 남길 것: Flutter debug 빌드가 앱을 켤 때 APK에서 풀어 놓는 파일(약 100MB).
+# 내용은 APK가 같으면 늘 같고, APK가 바뀌면 Flutter가 res_timestamp 로 알아채 다시 푼다.
+KEEP_FLUTTER = "find . -mindepth 1 -maxdepth 1 ! -name app_flutter -exec rm -rf {} + ; " \
+               "[ -d app_flutter ] && find app_flutter -mindepth 1 -maxdepth 1 " \
+               "! -name flutter_assets ! -name 'res_timestamp-*' -exec rm -rf {} + ; echo cleared"
+
+
+# 앱에서 연 뒤 남을 수 있는 시스템 화면: 공유창(Android 14) · 파일 저장(문서 UI)
+LEFTOVER_APPS = ["com.android.intentresolver", "com.google.android.documentsui"]
+
+
 def clear_app(package=config.APP_PACKAGE):
-    """앱 데이터를 모두 지운다 (처음 설치한 상태)"""
-    shell("am", "force-stop", package)
-    shell("pm", "clear", package)
+    """앱 데이터를 처음 설치한 상태로 지운다 (DB · 설정 · 파일 · 캐시 · 런타임 권한).
+
+    pm clear 를 쓰지 않는 이유: pm clear 는 Flutter가 풀어 둔 flutter_assets(약 100MB)까지 지워서
+    다음 실행 때 100MB를 다시 쓴다. 시나리오마다 반복되면 에뮬레이터 디스크(읽기 전용 실행의 임시 디스크)가
+    시나리오당 100~200MB씩 커져 맥 여유 공간이 계속 줄어든다(실측). 그래서 flutter_assets 만 남기고 지운다.
+    run-as 를 못 쓰는 빌드(release)면 pm clear 로 지운다."""
+    # 앱이 띄운 공유창 · 파일 저장 화면은 앱을 멈춰도 남는다(pm clear 는 함께 닫았음) → 홈으로 가서 닫는다
+    shell("input", "keyevent", "KEYCODE_HOME")
+    for other in LEFTOVER_APPS:
+        shell("am", "force-stop", other)
+    shell("am", "force-stop", package)          # 실행 중인 앱 · 예약 알람 · 작업도 함께 멈춘다
+    out = shell(f'run-as {package} sh -c "{KEEP_FLUTTER}"')   # adb shell 은 인자를 한 줄로 합치므로 직접 따옴표
+    if "cleared" not in out:
+        shell("pm", "clear", package)
+        return
+    shell("rm", "-rf", f"/sdcard/Android/data/{package}", f"/sdcard/Android/media/{package}")
+    reset_runtime_permissions(package)
+
+
+def reset_runtime_permissions(package=config.APP_PACKAGE):
+    """pm clear 처럼 런타임 권한을 '설치 직후' 상태로 (거부 + 사용자 선택 표시 지우기)"""
+    dump = shell("dumpsys", "package", package)
+    section = dump.split("runtime permissions:", 1)[1] if "runtime permissions:" in dump else ""
+    for line in section.splitlines()[1:]:
+        line = line.strip()
+        if not line.startswith("android.permission."):
+            break
+        perm = line.split(":", 1)[0]
+        if "granted=true" in line:
+            shell("pm", "revoke", package, perm)
+        shell("pm", "clear-permission-flags", package, perm, "user-set", "user-fixed")
 
 
 def grant_notification(package=config.APP_PACKAGE):
