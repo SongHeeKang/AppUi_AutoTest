@@ -10,7 +10,7 @@
 | **기간** | 2026-11-03 ~ 2026-12-18 |
 | **AI 도구** | Claude 웹(기획서 · 디자인 시안) · VS Code + Claude Code(앱 · 테스트 · 자동화 · CI) |
 | **숫자로 보기** | 앱 커밋 67개 · Dart 18,845줄 · 테스트케이스 **153개**(자동화 127 · 수동 26) · 최근 CI 결과 **Pass 125 · Fail 2**(Fail은 자동화로 찾은 앱 결함) |
-| **결과물** | [🎬 CI 실행 영상](https://songheekang.github.io/Gyeongjosa_AI_Project/) · [📊 Allure 리포트](https://songheekang.github.io/Gyeongjosa_AI_Project/allure-report/) · [📋 테스트케이스](docs/TESTCASES.md) · [📗 엑셀](testcases/경조사장부_테스트케이스.xlsx) |
+| **결과물** | [🎬 CI 실행 영상](https://songheekang.github.io/Gyeongjosa_AI_Project/) · [📊 Allure 리포트](https://songheekang.github.io/Gyeongjosa_AI_Project/allure-report/) · [📋 테스트케이스](docs/TESTCASES.md) · [📗 엑셀](testcases/경조사장부_테스트케이스.xlsx) · [🗺️ 화면 흐름도](https://songheekang.github.io/Gyeongjosa_AI_Project/flow/) |
 
 ---
 
@@ -33,6 +33,18 @@ flowchart LR
 | **4. 테스트케이스** | 12-16 | Claude Code (xlsx) | 엑셀 양식 · '자동화 가능 여부' 열 지정, 결과 검토 | 앱 분석 · 16개 영역 · 153개 케이스, 실제 앱에서 기대값 검증 | [📄 4-testcases](docs/4-testcases.md) |
 | **5. UI 자동화** | 12-16 ~ 12-17 | Python · Appium · behave · Allure | 도구 구성 지정, "명령 하나로 실행" 요청, 맥 용량 문제 제보 | Page Object · 시나리오 127개, 실행 스크립트, 결과 엑셀 자동 반영 | [📄 5-automation](docs/5-automation.md) |
 | **6. CI/CD** | 12-18 | Docker Jenkins · macOS 에이전트 | Docker로 설치 요청, 빌드 실행 · 확인, 용량 문제 재측정 요청 | Jenkins(CasC) · 에이전트 · Jenkinsfile, Abort 정리 · 디스크 문제 해결 | [📄 6-ci-cd](docs/6-ci-cd.md) |
+
+---
+
+## 📱 앱 한눈에 보기 — 화면 흐름도
+
+실제 앱 화면 34장을 UI 자동화 코드로 자동 촬영해, 화면 사이 이동을 화살표로 이은 지도입니다. (피그마 없이 만들고, 앱이 바뀌면 다시 찍어 새로 만듭니다.)
+
+**[🗺️ 화면 흐름도 열기](https://songheekang.github.io/Gyeongjosa_AI_Project/flow/)** — 드래그로 이동 · 휠로 확대 · 화면을 누르면 크게
+
+[<img src="docs/images/app-flow.png" alt="앱 화면 흐름도" width="420">](https://songheekang.github.io/Gyeongjosa_AI_Project/flow/)
+
+👉 [흐름도 만드는 방법 · UI 부품 카탈로그(Widgetbook)](docs/app-flow.md)
 
 ---
 
@@ -118,6 +130,7 @@ Jenkins 본체는 Docker로, 테스트는 에뮬레이터를 돌릴 수 있는 �
 │   ├── 1-planning.md ~ 6-ci-cd.md   # 단계별 진행 기록
 │   ├── TESTCASES.md                 # 테스트케이스 153개 (엑셀에서 내보냄)
 │   ├── GUIDE.md                     # 자동화 설치 · 실행 가이드
+│   ├── app-flow.md · flow/          # 화면 흐름도 (설명 · 페이지 · 화면 34장)
 │   ├── images/ · video/             # 시안 · 앱 화면 · 스토어 이미지 · Allure · Jenkins 화면 · CI 영상
 │   └── allure-report.html           # Allure 리포트 (파일 하나)
 ├── testcases/         # 테스트케이스 엑셀 (원본)
