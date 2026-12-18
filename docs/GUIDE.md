@@ -1,6 +1,6 @@
 # 실행 가이드 (설치 · 실행 · 구조)
 
-Python + Appium(UiAutomator2) + Selenium + behave + Allure Report로 만든 [경조사 장부](https://github.com/SongHeeKang/gyeongjosa-book) 앱 자동화 테스트입니다.
+Python + Appium(UiAutomator2) + Selenium + behave + Allure Report로 만든 경조사 장부 앱(소스는 비공개 저장소)의 자동화 테스트입니다. 전체 진행 과정은 [README](../README.md)를 보세요.
 테스트케이스는 엑셀(`testcases/경조사장부_테스트케이스.xlsx`)로 관리하고, 첫 시트는 전체 현황 대시보드입니다.
 
 ## 폴더 구조
