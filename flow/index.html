@@ -241,10 +241,10 @@ function fit() {
   tx = (innerWidth - width * scale) / 2; ty = top; apply();
 }
 function start() {
-  // 첫 화면: 폭에 맞추되 너무 작으면 ① ② 줄이 보이게
-  const s = Math.min(1, innerWidth / width);
-  if (s >= 0.45 || document.body.classList.contains("static")) return fit();
-  scale = Math.max(s, 0.45); tx = 0; ty = 56; apply();
+  // 첫 화면: 폭에 맞춰 위(① 처음 실행)부터 보이게. 아래는 드래그 · 스크롤로
+  if (document.body.classList.contains("static")) return fit();
+  scale = Math.max(0.45, Math.min(1, innerWidth / width));
+  tx = Math.max(0, (innerWidth - width * scale) / 2); ty = 56; apply();
 }
 vp.addEventListener("wheel", e => {
   e.preventDefault();
