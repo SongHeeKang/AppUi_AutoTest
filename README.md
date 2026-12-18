@@ -9,7 +9,7 @@
 | **테스트 규모** | 테스트케이스 **153개** (자동화 **127개** · 수동 26개) · 요구사항 16개 영역 |
 | **마지막 CI 결과** | Jenkins 빌드 #8 · 2026-12-18 14:42 · **성공 125 · 실패 2** (전체 127개 시나리오, 28분 15초) |
 | **기술** | Python · Appium 2 (UiAutomator2) · Selenium · behave(BDD) · Allure Report · Jenkins(Docker) · Android Emulator |
-| **결과물** | [🎬 CI 실행 영상](https://songheekang.github.io/AppUi_AutoTest/) · [📊 Allure 리포트](https://songheekang.github.io/AppUi_AutoTest/allure-report/) · [📋 테스트케이스](docs/TESTCASES.md) · [📗 엑셀](testcases/경조사장부_테스트케이스.xlsx) |
+| **결과물** | [🎬 CI 실행 영상](https://songheekang.github.io/AppUi_AutoTest/) · [📊 Allure 리포트](https://songheekang.github.io/AppUi_AutoTest/allure-report/) · [📋 테스트케이스](docs/TESTCASES.md) · [📗 엑셀](testcases/경조사장부_테스트케이스.xlsx) · [🤖 Claude로 테스트케이스 만든 과정](docs/TESTCASE_WITH_CLAUDE.md) |
 
 ---
 
@@ -61,6 +61,34 @@ Jenkins에서 **[파라미터와 함께 빌드]를 눌러 전체 시나리오를
 - **확인은 사람이, 근거는 측정으로.** AI가 "고쳤다"고 하면 실제로 다시 실행해 결과(로그 · 크기 · 화면)로 확인했습니다. 아래 [문제 해결 기록](#-문제-해결-기록)의 숫자는 모두 실제 측정값입니다.
 - **규칙은 문서로 남긴다.** 프로젝트 규칙 · 결정 사항을 CLAUDE.md · README에 적어 다음 작업에서도 같은 기준을 쓰게 했습니다.
 - **테스트할 수 있게 앱을 만든다.** 자동화를 위해 앱 위젯에 `TestId`(→ Android resource-id)를 달고, debug 빌드에만 '테스트 전용' 메뉴(프로 켜기 · 더미 데이터)를 두었습니다.
+
+---
+
+## 🤖 Claude로 테스트케이스 만들기
+
+테스트케이스 153개는 **Claude Code에게 엑셀 양식을 주고 생성을 맡긴 뒤, 실제 앱에서 실행해 검증**하는 방식으로 만들었습니다.
+👉 **자세한 과정: [docs/TESTCASE_WITH_CLAUDE.md](docs/TESTCASE_WITH_CLAUDE.md)** (요청 프롬프트 · 단계별 작업 · 판단 기준 · 기대값을 고친 사례)
+
+![테스트케이스 엑셀](docs/images/testcase-excel.png)
+
+<sub>엑셀 '테스트케이스' 시트(사람 영역 일부). 실제 결과는 자동화가 채운 값 — 🟩 Pass · 🟥 Fail(앱 결함) · 🟨 N/T(수동). 맨 끝 열 '자동화 테스트 가능 여부'는 직접 추가를 요청한 항목입니다.</sub>
+
+| 단계 | 내가 한 일 | Claude가 한 일 |
+|---|---|---|
+| 요청 | 도구 구성 · 엑셀 열 형식(`요구사항ID · 테스트케이스ID · 품질지표 · 중요도 · 사전조건 · 절차 · 예상 결과 · 실제 결과 · 비고`) · 대시보드 첫 시트 · '자동화 테스트 가능 여부' 열 지정 | — |
+| 분석 | — | 앱 소스를 읽어 기능을 **16개 요구사항 영역**으로 나누고, 에뮬레이터에서 Appium으로 실제 화면을 눌러 보며 흐름 확인 |
+| 작성 | — | 케이스마다 한국어 시나리오 + `@TC-xxx` 태그 작성 (정상 · 예외 · 경계 · 데이터 유지), 품질지표(ISO/IEC 25010) · 중요도 지정, 자동화 불가 26개는 사유와 함께 분리 |
+| 검증 | 결과 · 결함 확인 | 전부 실행해 틀린 기대값은 수정, 앱이 잘못 동작한 2건은 **결함으로 기록** |
+| 문서화 | — | 시나리오에서 엑셀을 **자동 생성**(문서와 자동화가 어긋나지 않음), 실행 결과를 '실제 결과'에 자동 반영 |
+
+**테스트케이스 파일**
+
+| 파일 | 내용 |
+|---|---|
+| [testcases/경조사장부_테스트케이스.xlsx](testcases/경조사장부_테스트케이스.xlsx) | **원본** — 대시보드 · 요구사항 · 테스트케이스(153행) 시트 |
+| [docs/TESTCASES.md](docs/TESTCASES.md) | 엑셀을 GitHub에서 보기 좋게 내보낸 것 |
+| [features/*.feature](features) | 자동화 테스트케이스 127개 (`@TC-xxx` 태그로 엑셀 행과 연결) |
+| [tools/make_testcases.py](tools/make_testcases.py) | 시나리오 + 수동 케이스 → 엑셀 생성 |
 
 ---
 
