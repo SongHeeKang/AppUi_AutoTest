@@ -1,0 +1,34 @@
+name: gyeongjosa_tour
+description: "경조사 장부 앱 둘러보기 (Widgetbook 가이드 투어)"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  widgetbook: ^3.25.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    # build.sh 가 ../docs/flow/screens 에서 복사해 옵니다 (원본은 한 곳에만).
+    - assets/screens/
+
+  fonts:
+    - family: NotoSansKR
+      fonts:
+        - asset: fonts/NotoSansKR-400.ttf
+        - asset: fonts/NotoSansKR-500.ttf
+          weight: 500
+        - asset: fonts/NotoSansKR-700.ttf
+          weight: 700
+        - asset: fonts/NotoSansKR-800.ttf
+          weight: 800

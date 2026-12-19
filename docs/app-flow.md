@@ -43,6 +43,12 @@ python tools/capture_flow.py        # 에뮬레이터 · Appium이 켜진 상태
 - **앱에 주는 영향 없음:** 카탈로그는 앱과 따로 실행되는 파일이고, Widgetbook은 개발용 의존성이라 Play 스토어용 빌드에는 들어가지 않습니다. 추가 후 앱 단위 테스트 344개가 모두 통과했습니다.
 - **실행:** 앱 프로젝트에서 `flutter run -d chrome -t widgetbook/main.dart` (앱 소스는 비공개라 이 저장소에는 화면만 싣습니다)
 
+## 앱 둘러보기 (Widgetbook 가이드 투어)
+
+흐름도와 같은 화면 34장으로, **한 단계씩 강조 영역을 비추며 설명하는 투어**도 Widgetbook으로 만들었습니다. 처음 보는 사람이 순서대로 따라가기 좋습니다.
+
+**[🧭 앱 둘러보기 열기](https://songheekang.github.io/Gyeongjosa_AI_Project/tour/)** · [만드는 방법](../app_tour/README.md)
+
 ## 두 도구의 역할
 
 | | 화면 흐름도 | Widgetbook |

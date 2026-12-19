@@ -1,0 +1,9 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # Widgetbook 3.x 가 package:flutter/material.dart 를 쓰므로 같은 라이브러리를 씁니다.
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+    - web/**

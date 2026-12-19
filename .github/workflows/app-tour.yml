@@ -1,0 +1,44 @@
+# 앱 둘러보기(Widgetbook 가이드 투어)를 빌드해 GitHub Pages 의 /tour/ 에 올립니다.
+# gh-pages 브랜치의 다른 파일(CI 영상 · Allure 리포트 · 흐름도)은 그대로 둡니다.
+name: App tour (Widgetbook) → Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app_tour/**'
+      - 'docs/flow/screens/**'
+      - '.github/workflows/app-tour.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: app-tour-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+
+      - name: Build
+        run: ./app_tour/build.sh
+
+      - name: Publish to gh-pages/tour
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: app_tour/build/web
+          destination_dir: tour
+          keep_files: true
+          commit_message: 'Pages: 앱 둘러보기(tour/) 갱신'
