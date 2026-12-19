@@ -2,20 +2,20 @@
   "version": 1,
   "entries": [
     {
-      "url": "assets/AssetManifest.28875bc9.bin",
-      "hash": "28875bc9",
+      "url": "assets/AssetManifest.14da1210.bin",
+      "hash": "14da1210",
       "size": 6138,
       "urlHashed": true
     },
     {
-      "url": "assets/AssetManifest.bin.cd6c1710.json",
-      "hash": "cd6c1710",
+      "url": "assets/AssetManifest.bin.d34b71ba.json",
+      "hash": "d34b71ba",
       "size": 8186,
       "urlHashed": true
     },
     {
-      "url": "assets/FontManifest.87b20663.json",
-      "hash": "87b20663",
+      "url": "assets/FontManifest.0106ae60.json",
+      "hash": "0106ae60",
       "size": 2316,
       "urlHashed": true
     },
@@ -230,33 +230,33 @@
       "urlHashed": true
     },
     {
-      "url": "assets/fonts/MaterialIcons-Regular.aa552a1c.otf",
-      "hash": "aa552a1c",
-      "size": 3440,
+      "url": "assets/fonts/MaterialIcons-Regular.2f85e6ab.otf",
+      "hash": "2f85e6ab",
+      "size": 3628,
       "urlHashed": true
     },
     {
-      "url": "assets/fonts/NotoSansKR-400.82431d28.ttf",
-      "hash": "82431d28",
-      "size": 441256,
+      "url": "assets/fonts/NotoSansKR-400.278ceed5.ttf",
+      "hash": "278ceed5",
+      "size": 442160,
       "urlHashed": true
     },
     {
-      "url": "assets/fonts/NotoSansKR-500.dd7655cb.ttf",
-      "hash": "dd7655cb",
-      "size": 441056,
+      "url": "assets/fonts/NotoSansKR-500.be1ae9b2.ttf",
+      "hash": "be1ae9b2",
+      "size": 441960,
       "urlHashed": true
     },
     {
-      "url": "assets/fonts/NotoSansKR-700.142f7873.ttf",
-      "hash": "142f7873",
-      "size": 440800,
+      "url": "assets/fonts/NotoSansKR-700.bc94e10c.ttf",
+      "hash": "bc94e10c",
+      "size": 441704,
       "urlHashed": true
     },
     {
-      "url": "assets/fonts/NotoSansKR-800.7a52c201.ttf",
-      "hash": "7a52c201",
-      "size": 440920,
+      "url": "assets/fonts/NotoSansKR-800.c3f55b9c.ttf",
+      "hash": "c3f55b9c",
+      "size": 441820,
       "urlHashed": true
     },
     {
@@ -399,7 +399,7 @@
     },
     {
       "url": "flutter_bootstrap.js",
-      "hash": "388dfd29",
+      "hash": "811ea2e0",
       "size": 14582,
       "urlHashed": false
     },
@@ -434,9 +434,9 @@
       "urlHashed": false
     },
     {
-      "url": "main.dart.78fd1662.js",
-      "hash": "78fd1662",
-      "size": 2777178,
+      "url": "main.dart.c043d397.js",
+      "hash": "c043d397",
+      "size": 2784982,
       "urlHashed": true
     },
     {
