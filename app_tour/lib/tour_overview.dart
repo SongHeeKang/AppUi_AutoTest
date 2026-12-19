@@ -6,7 +6,11 @@ import 'tour_player.dart';
 
 /// 투어의 모든 단계를 한 장에 펼쳐 보는 화면 (인쇄 · 캡처용).
 class TourOverview extends StatelessWidget {
-  const TourOverview({super.key, required this.tour, this.showSpotlight = true});
+  const TourOverview({
+    super.key,
+    required this.tour,
+    this.showSpotlight = true,
+  });
 
   final Tour tour;
   final bool showSpotlight;
@@ -21,11 +25,18 @@ class TourOverview extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(tour.name,
-                style: t.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800, color: Brand.ink)),
+            Text(
+              tour.name,
+              style: t.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: Brand.ink,
+              ),
+            ),
             const SizedBox(height: 4),
-            Text(tour.summary, style: t.bodyLarge?.copyWith(color: Brand.muted)),
+            Text(
+              tour.summary,
+              style: t.bodyLarge?.copyWith(color: Brand.muted),
+            ),
             const SizedBox(height: 24),
             Wrap(
               spacing: 24,
@@ -45,14 +56,21 @@ class TourOverview extends StatelessWidget {
                           animate: false,
                         ),
                         const SizedBox(height: 10),
-                        Text('${i + 1}. ${tour.steps[i].title}',
-                            style: t.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w700,
-                                color: Brand.ink)),
+                        Text(
+                          '${i + 1}. ${tour.steps[i].title}',
+                          style: t.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: Brand.ink,
+                          ),
+                        ),
                         const SizedBox(height: 4),
-                        Text(tour.steps[i].body,
-                            style: t.bodySmall
-                                ?.copyWith(color: Brand.muted, height: 1.4)),
+                        Text(
+                          tour.steps[i].body,
+                          style: t.bodySmall?.copyWith(
+                            color: Brand.muted,
+                            height: 1.4,
+                          ),
+                        ),
                       ],
                     ),
                   ),

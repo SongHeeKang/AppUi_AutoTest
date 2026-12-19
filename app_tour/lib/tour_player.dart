@@ -114,67 +114,69 @@ class _TourPlayerState extends State<TourPlayer> {
       onKeyEvent: _onKey,
       child: ColoredBox(
         color: Brand.canvas,
-        child: LayoutBuilder(builder: (context, c) {
-          final wide = c.maxWidth >= 620;
-          var phoneH = wide
-              ? (c.maxHeight - 48).clamp(320.0, 760.0)
-              : (c.maxHeight * 0.58).clamp(280.0, 640.0);
-          // 옆 설명 카드(최소 280)가 들어갈 자리를 남기도록 폰 크기를 줄입니다.
-          if (wide) {
-            final maxPhoneW = c.maxWidth - 280 - 72;
-            phoneH = phoneH.clamp(0.0, maxPhoneW / screenAspect);
-          }
-          final cardW = wide
-              ? (c.maxWidth - phoneH * screenAspect - 72).clamp(280.0, 360.0)
-              : 0.0;
-          final phone = GestureDetector(
-            onTap: () => _isLast ? null : _go(1),
-            child: PhoneShot(
-              step: _step,
-              number: _index + 1,
-              height: phoneH,
-              showSpotlight: widget.showSpotlight,
-            ),
-          );
-          final card = _StepCard(
-            chapter: widget.chapter,
-            tour: widget.tour,
-            index: _index,
-            onPrev: _index > 0 ? () => _go(-1) : null,
-            onNext: _isLast ? null : () => _go(1),
-            onRestart: () => setState(() => _index = 0),
-            onNextTour: widget.onNextTour,
-            nextTourName: widget.nextTourName,
-          );
-          if (wide) {
-            return Center(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
+        child: LayoutBuilder(
+          builder: (context, c) {
+            final wide = c.maxWidth >= 620;
+            var phoneH = wide
+                ? (c.maxHeight - 48).clamp(320.0, 760.0)
+                : (c.maxHeight * 0.58).clamp(280.0, 640.0);
+            // 옆 설명 카드(최소 280)가 들어갈 자리를 남기도록 폰 크기를 줄입니다.
+            if (wide) {
+              final maxPhoneW = c.maxWidth - 280 - 72;
+              phoneH = phoneH.clamp(0.0, maxPhoneW / screenAspect);
+            }
+            final cardW = wide
+                ? (c.maxWidth - phoneH * screenAspect - 72).clamp(280.0, 360.0)
+                : 0.0;
+            final phone = GestureDetector(
+              onTap: () => _isLast ? null : _go(1),
+              child: PhoneShot(
+                step: _step,
+                number: _index + 1,
+                height: phoneH,
+                showSpotlight: widget.showSpotlight,
+              ),
+            );
+            final card = _StepCard(
+              chapter: widget.chapter,
+              tour: widget.tour,
+              index: _index,
+              onPrev: _index > 0 ? () => _go(-1) : null,
+              onNext: _isLast ? null : () => _go(1),
+              onRestart: () => setState(() => _index = 0),
+              onNextTour: widget.onNextTour,
+              nextTourName: widget.nextTourName,
+            );
+            if (wide) {
+              return Center(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    phone,
+                    const SizedBox(width: 32),
+                    SizedBox(width: cardW, child: card),
+                  ],
+                ),
+              );
+            }
+            return SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: Column(
                 children: [
                   phone,
-                  const SizedBox(width: 32),
-                  SizedBox(width: cardW, child: card),
+                  const SizedBox(height: 16),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 420),
+                      child: card,
+                    ),
+                  ),
                 ],
               ),
             );
-          }
-          return SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            child: Column(
-              children: [
-                phone,
-                const SizedBox(height: 16),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 420),
-                    child: card,
-                  ),
-                ),
-              ],
-            ),
-          );
-        }),
+          },
+        ),
       ),
     );
   }
@@ -203,8 +205,9 @@ class PhoneShot extends StatelessWidget {
     final w = (height - bezel * 2) * screenAspect + bezel * 2;
     final radius = height * 0.055;
     final spot = showSpotlight ? step.spot : null;
-    final duration =
-        animate ? const Duration(milliseconds: 420) : Duration.zero;
+    final duration = animate
+        ? const Duration(milliseconds: 420)
+        : Duration.zero;
 
     return Container(
       width: w,
@@ -215,7 +218,10 @@ class PhoneShot extends StatelessWidget {
         borderRadius: BorderRadius.circular(radius),
         boxShadow: const [
           BoxShadow(
-              color: Color(0x33000000), blurRadius: 30, offset: Offset(0, 12)),
+            color: Color(0x33000000),
+            blurRadius: 30,
+            offset: Offset(0, 12),
+          ),
         ],
       ),
       child: ClipRRect(
@@ -272,14 +278,19 @@ class _SpotlightPainter extends CustomPainter {
       rect.right * size.width + pad,
       rect.bottom * size.height + pad,
     );
-    final rr = RRect.fromRectAndRadius(hole, Radius.circular(size.width * 0.03));
+    final rr = RRect.fromRectAndRadius(
+      hole,
+      Radius.circular(size.width * 0.03),
+    );
 
     final mask = Path()
       ..fillType = PathFillType.evenOdd
       ..addRect(Offset.zero & size)
       ..addRRect(rr);
     canvas.drawPath(
-        mask, Paint()..color = Colors.black.withValues(alpha: 0.55 * strength));
+      mask,
+      Paint()..color = Colors.black.withValues(alpha: 0.55 * strength),
+    );
 
     canvas.drawRRect(
       rr.inflate(2),
@@ -300,10 +311,15 @@ class _SpotlightPainter extends CustomPainter {
     if (number != null) {
       final r = size.width * 0.045;
       var c = Offset(hole.left + r * 0.4, hole.top - r * 0.2);
-      c = Offset(c.dx.clamp(r + 2, size.width - r - 2),
-          c.dy.clamp(r + 2, size.height - r - 2));
+      c = Offset(
+        c.dx.clamp(r + 2, size.width - r - 2),
+        c.dy.clamp(r + 2, size.height - r - 2),
+      );
       canvas.drawCircle(
-          c, r, Paint()..color = Brand.spot.withValues(alpha: strength));
+        c,
+        r,
+        Paint()..color = Brand.spot.withValues(alpha: strength),
+      );
       final tp = TextPainter(
         text: TextSpan(
           text: '$number',
@@ -372,15 +388,19 @@ class _StepCard extends StatelessWidget {
                 children: [
                   Flexible(
                     child: Text(
-                      '${chapter.name} · ${tour.name}',
+                      step.section ?? '${chapter.name} · ${tour.name}',
                       style: t.labelLarge?.copyWith(color: Brand.muted),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Text('${index + 1} / $total',
-                      style: t.labelLarge?.copyWith(
-                          color: Brand.accent, fontWeight: FontWeight.w700)),
+                  Text(
+                    '${index + 1} / $total',
+                    style: t.labelLarge?.copyWith(
+                      color: Brand.accent,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 10),
@@ -398,18 +418,26 @@ class _StepCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
-              Text(step.title,
-                  style: t.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w800, color: Brand.ink)),
+              Text(
+                step.title,
+                style: t.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  color: Brand.ink,
+                ),
+              ),
               const SizedBox(height: 10),
-              Text(step.body,
-                  style: t.bodyLarge?.copyWith(height: 1.55, color: Brand.ink)),
+              Text(
+                step.body,
+                style: t.bodyLarge?.copyWith(height: 1.55, color: Brand.ink),
+              ),
               if (step.tip != null) ...[
                 const SizedBox(height: 14),
                 Container(
                   width: double.infinity,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
                   decoration: BoxDecoration(
                     color: Brand.tipBg,
                     borderRadius: BorderRadius.circular(10),
@@ -417,13 +445,20 @@ class _StepCard extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.lightbulb_outline,
-                          size: 18, color: Brand.coral),
+                      const Icon(
+                        Icons.lightbulb_outline,
+                        size: 18,
+                        color: Brand.coral,
+                      ),
                       const SizedBox(width: 8),
                       Expanded(
-                        child: Text(step.tip!,
-                            style: t.bodyMedium
-                                ?.copyWith(height: 1.45, color: Brand.ink)),
+                        child: Text(
+                          step.tip!,
+                          style: t.bodyMedium?.copyWith(
+                            height: 1.45,
+                            color: Brand.ink,
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -461,8 +496,10 @@ class _StepCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              Text('화면을 눌러도, 키보드 ← → 로도 넘길 수 있어요.',
-                  style: t.bodySmall?.copyWith(color: Brand.muted)),
+              Text(
+                '화면을 눌러도, 키보드 ← → 로도 넘길 수 있어요.',
+                style: t.bodySmall?.copyWith(color: Brand.muted),
+              ),
             ],
           ),
         ),

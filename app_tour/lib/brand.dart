@@ -12,9 +12,9 @@ abstract final class Brand {
   static const tipBg = Color(0xFFFFF4EC);
 
   static ThemeData theme() => ThemeData(
-        useMaterial3: true,
-        fontFamily: 'NotoSansKR',
-        colorScheme: ColorScheme.fromSeed(seedColor: accent, primary: accent),
-        scaffoldBackgroundColor: canvas,
-      );
+    useMaterial3: true,
+    fontFamily: 'NotoSansKR',
+    colorScheme: ColorScheme.fromSeed(seedColor: accent, primary: accent),
+    scaffoldBackgroundColor: canvas,
+  );
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 import 'brand.dart';
+import 'flow_map.dart';
 import 'intro_home.dart';
 import 'tour_data.dart';
 import 'tour_overview.dart';
@@ -12,6 +13,7 @@ void main() => runApp(const AppTourBook());
 
 const _playName = '가이드 투어';
 const _overviewName = '한눈에 보기';
+const _mapName = '흐름 지도';
 
 /// Widgetbook 안에서 투어 하나의 주소 (왼쪽 목록의 경로와 같은 규칙).
 String tourPath(Chapter c, Tour t, [String useCase = _playName]) =>
@@ -23,10 +25,15 @@ final _ordered = [
     for (final t in c.tours) (chapter: c, tour: t),
 ];
 
-void openTour(BuildContext context, Chapter c, Tour t) {
+void openTour(
+  BuildContext context,
+  Chapter c,
+  Tour t, [
+  String useCase = _playName,
+]) {
   // 왼쪽 목록을 누른 것과 같은 동작입니다.
   // ignore: invalid_use_of_internal_member
-  WidgetbookState.of(context).updatePath(tourPath(c, t));
+  WidgetbookState.of(context).updatePath(tourPath(c, t, useCase));
 }
 
 class AppTourBook extends StatelessWidget {
@@ -40,12 +47,37 @@ class AppTourBook extends StatelessWidget {
       home: Builder(
         builder: (context) => IntroHome(
           onOpenTour: (c, t) => openTour(context, c, t),
+          onOpenFullFlow: () => openTour(context, fullChapter, fullFlow),
+          onOpenMap: () => openTour(context, fullChapter, fullFlow, _mapName),
         ),
       ),
-      addons: [
-        ZoomAddon(),
-      ],
+      addons: [ZoomAddon()],
       directories: [
+        WidgetbookFolder(
+          name: fullChapter.name,
+          isInitiallyExpanded: true,
+          children: [
+            WidgetbookComponent(
+              name: fullFlow.name,
+              isInitiallyExpanded: true,
+              useCases: [
+                WidgetbookUseCase(
+                  name: _playName,
+                  builder: (context) => _play(context, fullChapter, fullFlow),
+                ),
+                WidgetbookUseCase(
+                  name: _mapName,
+                  builder: (context) => Theme(
+                    data: Brand.theme(),
+                    child: FlowMap(
+                      onOpenTour: (c, t) => openTour(context, c, t),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
         for (final c in chapters)
           WidgetbookFolder(
             name: c.name,
@@ -65,7 +97,9 @@ class AppTourBook extends StatelessWidget {
                       builder: (context) => TourOverview(
                         tour: t,
                         showSpotlight: context.knobs.boolean(
-                            label: '강조 표시', initialValue: true),
+                          label: '강조 표시',
+                          initialValue: true,
+                        ),
                       ),
                     ),
                   ],
@@ -96,7 +130,8 @@ class AppTourBook extends StatelessWidget {
     );
 
     final i = _ordered.indexWhere((e) => e.tour == t);
-    final next = i + 1 < _ordered.length ? _ordered[i + 1] : null;
+    // 전체 플로우는 목록에 없으므로(i == -1) 이어 갈 투어가 없습니다.
+    final next = i >= 0 && i + 1 < _ordered.length ? _ordered[i + 1] : null;
 
     return Theme(
       data: Brand.theme(),
