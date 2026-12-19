@@ -10,7 +10,7 @@
 | **기간** | 2026-11-03 ~ 2026-12-18 |
 | **AI 도구** | Claude 웹(기획서 · 디자인 시안) · VS Code + Claude Code(앱 · 테스트 · 자동화 · CI) |
 | **숫자로 보기** | 앱 커밋 67개 · Dart 18,845줄 · 테스트케이스 **153개**(자동화 127 · 수동 26) · 최근 CI 결과 **Pass 125 · Fail 2**(Fail은 자동화로 찾은 앱 결함) |
-| **결과물** | [🎬 CI 실행 영상](https://songheekang.github.io/Gyeongjosa_AI_Project/) · [📊 Allure 리포트](https://songheekang.github.io/Gyeongjosa_AI_Project/allure-report/) · [📋 테스트케이스](docs/TESTCASES.md) · [📗 엑셀](testcases/경조사장부_테스트케이스.xlsx) · [🗺️ 화면 흐름도](https://songheekang.github.io/Gyeongjosa_AI_Project/flow/) |
+| **결과물** | [🎬 CI 실행 영상](https://songheekang.github.io/Gyeongjosa_AI_Project/) · [📊 Allure 리포트](https://songheekang.github.io/Gyeongjosa_AI_Project/allure-report/) · [📋 테스트케이스](docs/TESTCASES.md) · [📗 엑셀](testcases/경조사장부_테스트케이스.xlsx) · [🗺️ 화면 흐름도](https://songheekang.github.io/Gyeongjosa_AI_Project/flow/) · [🧭 앱 둘러보기](https://songheekang.github.io/Gyeongjosa_AI_Project/tour/) |
 
 ---
 
@@ -45,6 +45,26 @@ flowchart LR
 [<img src="docs/images/app-flow.png" alt="앱 화면 흐름도" width="420">](https://songheekang.github.io/Gyeongjosa_AI_Project/flow/)
 
 👉 [흐름도 만드는 방법 · UI 부품 카탈로그(Widgetbook)](docs/app-flow.md)
+
+---
+
+## 🧭 앱 둘러보기 — Widgetbook 가이드 투어
+
+실제 앱 화면 위에 **노란 테두리로 지금 볼 곳을 비추고, 옆 카드로 한 단계씩 설명**하는 투어입니다. driver.js 같은 자바스크립트 대신 **Flutter + [Widgetbook](https://www.widgetbook.io/)** 으로 만들었습니다. (README 안에서는 스크립트가 돌지 않아서, 웹으로 빌드해 GitHub Pages에 올리고 여기서 연결합니다.)
+
+**[▶ 앱 둘러보기 열기](https://songheekang.github.io/Gyeongjosa_AI_Project/tour/)** — [다음] · 화면 누르기 · 키보드 ← → 로 넘기기, 오른쪽 패널에서 단계 바로 가기 · 자동 넘기기
+
+[<img src="docs/images/app-tour.gif" alt="앱 둘러보기 — 홈 화면 가이드 투어" width="560">](https://songheekang.github.io/Gyeongjosa_AI_Project/tour/#/?path=%E2%91%A1-%ED%99%88/%ED%99%88-%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0/%EA%B0%80%EC%9D%B4%EB%93%9C-%ED%88%AC%EC%96%B4)
+
+| 장 | 바로 가기 |
+|---|---|
+| ① 처음 실행 | [첫 실행](https://songheekang.github.io/Gyeongjosa_AI_Project/tour/#/?path=%E2%91%A0-%EC%B2%98%EC%9D%8C-%EC%8B%A4%ED%96%89/%EC%B2%AB-%EC%8B%A4%ED%96%89-%ED%9D%90%EB%A6%84/%EA%B0%80%EC%9D%B4%EB%93%9C-%ED%88%AC%EC%96%B4) |
+| ② 홈 | [홈](https://songheekang.github.io/Gyeongjosa_AI_Project/tour/#/?path=%E2%91%A1-%ED%99%88/%ED%99%88-%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0/%EA%B0%80%EC%9D%B4%EB%93%9C-%ED%88%AC%EC%96%B4) |
+| ③ 기록하기 | [보냈어요](https://songheekang.github.io/Gyeongjosa_AI_Project/tour/#/?path=%E2%91%A2-%EA%B8%B0%EB%A1%9D%ED%95%98%EA%B8%B0/%EB%B3%B4%EB%83%88%EC%96%B4%EC%9A%94/%EA%B0%80%EC%9D%B4%EB%93%9C-%ED%88%AC%EC%96%B4) · [일정 추가](https://songheekang.github.io/Gyeongjosa_AI_Project/tour/#/?path=%E2%91%A2-%EA%B8%B0%EB%A1%9D%ED%95%98%EA%B8%B0/%EC%9D%BC%EC%A0%95-%EC%B6%94%EA%B0%80/%EA%B0%80%EC%9D%B4%EB%93%9C-%ED%88%AC%EC%96%B4) · [행사 장부 작성](https://songheekang.github.io/Gyeongjosa_AI_Project/tour/#/?path=%E2%91%A2-%EA%B8%B0%EB%A1%9D%ED%95%98%EA%B8%B0/%ED%96%89%EC%82%AC-%EC%9E%A5%EB%B6%80-%EC%9E%91%EC%84%B1/%EA%B0%80%EC%9D%B4%EB%93%9C-%ED%88%AC%EC%96%B4) |
+| ④ 사람 · 행사 | [사람 탭](https://songheekang.github.io/Gyeongjosa_AI_Project/tour/#/?path=%E2%91%A3-%EC%82%AC%EB%9E%8C-%C2%B7-%ED%96%89%EC%82%AC/%EC%82%AC%EB%9E%8C-%ED%83%AD/%EA%B0%80%EC%9D%B4%EB%93%9C-%ED%88%AC%EC%96%B4) · [행사 탭](https://songheekang.github.io/Gyeongjosa_AI_Project/tour/#/?path=%E2%91%A3-%EC%82%AC%EB%9E%8C-%C2%B7-%ED%96%89%EC%82%AC/%ED%96%89%EC%82%AC-%ED%83%AD/%EA%B0%80%EC%9D%B4%EB%93%9C-%ED%88%AC%EC%96%B4) |
+| ⑤ 통계 · 설정 | [통계와 프로](https://songheekang.github.io/Gyeongjosa_AI_Project/tour/#/?path=%E2%91%A4-%ED%86%B5%EA%B3%84-%C2%B7-%EC%84%A4%EC%A0%95/%ED%86%B5%EA%B3%84%EC%99%80-%ED%94%84%EB%A1%9C/%EA%B0%80%EC%9D%B4%EB%93%9C-%ED%88%AC%EC%96%B4) · [설정 · 백업](https://songheekang.github.io/Gyeongjosa_AI_Project/tour/#/?path=%E2%91%A4-%ED%86%B5%EA%B3%84-%C2%B7-%EC%84%A4%EC%A0%95/%EC%84%A4%EC%A0%95-%C2%B7-%EB%B0%B1%EC%97%85/%EA%B0%80%EC%9D%B4%EB%93%9C-%ED%88%AC%EC%96%B4) |
+
+👉 [투어 만드는 방법 · 단계 추가하기](app_tour/README.md)
 
 ---
 
@@ -133,6 +153,7 @@ Jenkins 본체는 Docker로, 테스트는 에뮬레이터를 돌릴 수 있는 �
 │   ├── app-flow.md · flow/          # 화면 흐름도 (설명 · 페이지 · 화면 34장)
 │   ├── images/ · video/             # 시안 · 앱 화면 · 스토어 이미지 · Allure · Jenkins 화면 · CI 영상
 │   └── allure-report.html           # Allure 리포트 (파일 하나)
+├── app_tour/          # 앱 둘러보기 (Flutter · Widgetbook 가이드 투어, Pages 의 /tour/)
 ├── testcases/         # 테스트케이스 엑셀 (원본)
 ├── features/          # behave 시나리오 (*.feature, 한국어) · steps · environment.py
 ├── pages/ · base/     # Page Object · 공통 동작
