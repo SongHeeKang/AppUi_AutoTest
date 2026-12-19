@@ -1,0 +1,455 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "url": "assets/AssetManifest.28875bc9.bin",
+      "hash": "28875bc9",
+      "size": 6138,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/AssetManifest.bin.cd6c1710.json",
+      "hash": "cd6c1710",
+      "size": 8186,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/FontManifest.87b20663.json",
+      "hash": "87b20663",
+      "size": 2316,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/NOTICES.22338eee",
+      "hash": "22338eee",
+      "size": 1374535,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/01_guide_1.521eea58.png",
+      "hash": "521eea58",
+      "size": 47845,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/01_guide_2.71421260.png",
+      "hash": "71421260",
+      "size": 51637,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/01_guide_3.08c45161.png",
+      "hash": "08c45161",
+      "size": 81984,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/01_guide_4.acf81bee.png",
+      "hash": "acf81bee",
+      "size": 42438,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/02_restore_prompt.159ea540.png",
+      "hash": "159ea540",
+      "size": 83749,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/03_notification_ask.81a134c6.png",
+      "hash": "81a134c6",
+      "size": 83605,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/04_home_coach.81b7d472.png",
+      "hash": "81b7d472",
+      "size": 101170,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/10_home.55fc877e.png",
+      "hash": "55fc877e",
+      "size": 109250,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/11_home_period_sheet.86e235b5.png",
+      "hash": "86e235b5",
+      "size": 101279,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/12_home_month_calendar.b6b27f38.png",
+      "hash": "b6b27f38",
+      "size": 94492,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/13_all_schedules.b903553f.png",
+      "hash": "b903553f",
+      "size": 30565,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/14_all_records.0bea9ad8.png",
+      "hash": "0bea9ad8",
+      "size": 82243,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/15_home_scrolled.e9ba054e.png",
+      "hash": "e9ba054e",
+      "size": 96537,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/16_share_sheet.93efbbce.png",
+      "hash": "93efbbce",
+      "size": 91134,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/20_record_menu.26b11bff.png",
+      "hash": "26b11bff",
+      "size": 135445,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/21_person_picker.f044e655.png",
+      "hash": "f044e655",
+      "size": 64601,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/22_person_form.de20615f.png",
+      "hash": "de20615f",
+      "size": 72029,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/23_record_form.76d6dc0d.png",
+      "hash": "76d6dc0d",
+      "size": 64589,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/30_schedule_form.a5270791.png",
+      "hash": "a5270791",
+      "size": 71439,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/42_pick_event.280d8216.png",
+      "hash": "280d8216",
+      "size": 54366,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/43_event_create_form.1eddbb36.png",
+      "hash": "1eddbb36",
+      "size": 88107,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/44_receive_money_mine.34a0a133.png",
+      "hash": "34a0a133",
+      "size": 86008,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/45_receive_money_other.241b4bb6.png",
+      "hash": "241b4bb6",
+      "size": 114533,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/46_receive_summary.fde4c437.png",
+      "hash": "fde4c437",
+      "size": 111634,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/47_ledger_send.3be95f14.png",
+      "hash": "3be95f14",
+      "size": 101943,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/50_people.d2aa876c.png",
+      "hash": "d2aa876c",
+      "size": 98722,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/51_person_detail.eeb5a423.png",
+      "hash": "eeb5a423",
+      "size": 64090,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/60_events.6fe094b5.png",
+      "hash": "6fe094b5",
+      "size": 63669,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/61_my_event_detail.ab851066.png",
+      "hash": "ab851066",
+      "size": 79737,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/62_other_event_detail.4629afb0.png",
+      "hash": "4629afb0",
+      "size": 111958,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/70_stats.67543cb3.png",
+      "hash": "67543cb3",
+      "size": 80607,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/71_paywall.99885a2d.png",
+      "hash": "99885a2d",
+      "size": 98607,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/80_settings.061f1b03.png",
+      "hash": "061f1b03",
+      "size": 103152,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/screens/81_help.706d81d6.png",
+      "hash": "706d81d6",
+      "size": 60089,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/fonts/MaterialIcons-Regular.aa552a1c.otf",
+      "hash": "aa552a1c",
+      "size": 3440,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/fonts/NotoSansKR-400.82431d28.ttf",
+      "hash": "82431d28",
+      "size": 441256,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/fonts/NotoSansKR-500.dd7655cb.ttf",
+      "hash": "dd7655cb",
+      "size": 441056,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/fonts/NotoSansKR-700.142f7873.ttf",
+      "hash": "142f7873",
+      "size": 440800,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/fonts/NotoSansKR-800.7a52c201.ttf",
+      "hash": "7a52c201",
+      "size": 440920,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-Black.291e4388.ttf",
+      "hash": "291e4388",
+      "size": 151396,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-BlackItalic.a5e3e31e.ttf",
+      "hash": "a5e3e31e",
+      "size": 171604,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-Bold.7219547e.ttf",
+      "hash": "7219547e",
+      "size": 153944,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-BoldItalic.9d4d9f3c.ttf",
+      "hash": "9d4d9f3c",
+      "size": 176588,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-ExtraBold.94a215f8.ttf",
+      "hash": "94a215f8",
+      "size": 152764,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-ExtraBoldItalic.bba986e1.ttf",
+      "hash": "bba986e1",
+      "size": 173916,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-ExtraLight.60c4bb1b.ttf",
+      "hash": "60c4bb1b",
+      "size": 161456,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-ExtraLightItalic.05418f4d.ttf",
+      "hash": "05418f4d",
+      "size": 186168,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-Italic.3225cec6.ttf",
+      "hash": "3225cec6",
+      "size": 182012,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-Light.647f014d.ttf",
+      "hash": "647f014d",
+      "size": 159892,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-LightItalic.6d00aa55.ttf",
+      "hash": "6d00aa55",
+      "size": 184460,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-Medium.8d909883.ttf",
+      "hash": "8d909883",
+      "size": 156520,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-MediumItalic.449f6bd9.ttf",
+      "hash": "449f6bd9",
+      "size": 180444,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-Regular.707fdc5c.ttf",
+      "hash": "707fdc5c",
+      "size": 158240,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-SemiBold.248c0244.ttf",
+      "hash": "248c0244",
+      "size": 155232,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-SemiBoldItalic.74b31cbc.ttf",
+      "hash": "74b31cbc",
+      "size": 178584,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-Thin.95875f9e.ttf",
+      "hash": "95875f9e",
+      "size": 161652,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/fonts/Poppins/Poppins-ThinItalic.043226b0.ttf",
+      "hash": "043226b0",
+      "size": 187044,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/widgetbook/assets/logo.3d4d8ef6.webp",
+      "hash": "3d4d8ef6",
+      "size": 8136,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/shaders/ink_sparkle.2dca5ab9.frag",
+      "hash": "2dca5ab9",
+      "size": 8890,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/shaders/stretch_effect.ab412f07.frag",
+      "hash": "ab412f07",
+      "size": 6737,
+      "urlHashed": true
+    },
+    {
+      "url": "favicon.png",
+      "hash": "7ab2525f",
+      "size": 917,
+      "urlHashed": false
+    },
+    {
+      "url": "flutter.js",
+      "hash": "d2e7708f",
+      "size": 13169,
+      "urlHashed": false
+    },
+    {
+      "url": "flutter_bootstrap.js",
+      "hash": "388dfd29",
+      "size": 14582,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-192.png",
+      "hash": "3dce9907",
+      "size": 5292,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-512.png",
+      "hash": "baccb205",
+      "size": 8252,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-maskable-192.png",
+      "hash": "d2c842e2",
+      "size": 5594,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-maskable-512.png",
+      "hash": "6aee06cd",
+      "size": 20998,
+      "urlHashed": false
+    },
+    {
+      "url": "index.html",
+      "hash": "c2800a75",
+      "size": 2242,
+      "urlHashed": false
+    },
+    {
+      "url": "main.dart.78fd1662.js",
+      "hash": "78fd1662",
+      "size": 2777178,
+      "urlHashed": true
+    },
+    {
+      "url": "manifest.json",
+      "hash": "a5290cd3",
+      "size": 973,
+      "urlHashed": false
+    },
+    {
+      "url": "version.json",
+      "hash": "d8548c7d",
+      "size": 100,
+      "urlHashed": false
+    }
+  ]
+}
